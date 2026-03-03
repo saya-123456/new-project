@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h2>Page 4: Course + Internship Suggestions</h2>
+    <p class="mb-4">Suggestions tailored for <strong>{{ result.cluster }}</strong>.</p>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h5>Suggested Online Courses</h5>
+        <ul class="list-group">
+          {% for course in suggestions.courses %}
+          <li class="list-group-item">{{ course }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <h5>Suggested Internship Domains</h5>
+        <ul class="list-group">
+          {% for domain in suggestions.internships %}
+          <li class="list-group-item">{{ domain }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+      <a class="btn btn-primary" href="{{ url_for('advisor.roadmap') }}">Generate Learning Roadmap</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h2>Page 2: AI Career Recommendation</h2>
+    <p class="lead">Based on your profile, you are suitable for <strong>{{ result.cluster }}</strong>.</p>
+    <p class="mb-4">Match percentage: <span class="badge bg-success">{{ '%.0f'|format(result.match_score * 100) }}%</span></p>
+
+    <h5>Cluster Score Transparency</h5>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Career Cluster</th>
+            <th>Normalized Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cluster, score in result.cluster_scores.items() %}
+          <tr>
+            <td>{{ cluster }}</td>
+            <td>
+              <div class="progress" role="progressbar" aria-valuenow="{{ (score * 100) | int }}" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: {{ score * 100 }}%">{{ '%.0f'|format(score * 100) }}%</div>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-end">
+      <a class="btn btn-primary" href="{{ url_for('advisor.skill_gap') }}">Go to Skill Gap Analysis</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
