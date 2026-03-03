@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h2>Page 3: Skill Gap Analysis</h2>
+    <p>Target Career Cluster: <strong>{{ result.cluster }}</strong></p>
+
+    {% if result.cluster == 'General Technology Explorer' %}
+      <div class="alert alert-info">No strong cluster match yet (>20%). Explore foundational skills before specialization.</div>
+    {% else %}
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5>Required Skills</h5>
+          <ul class="list-group">
+            {% for skill in result.required_skills %}
+            <li class="list-group-item">{{ skill }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Your Skills</h5>
+          <ul class="list-group">
+            {% for skill in user_skills %}
+            <li class="list-group-item">{{ skill }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Missing Skills</h5>
+          <ul class="list-group">
+            {% for skill in result.missing_skills %}
+            <li class="list-group-item list-group-item-warning">{{ skill }}</li>
+            {% else %}
+            <li class="list-group-item list-group-item-success">No critical missing skills detected.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="d-flex justify-content-end mt-4">
+      <a class="btn btn-primary" href="{{ url_for('advisor.recommendations') }}">View Course + Internship Suggestions</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

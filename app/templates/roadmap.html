@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h2>Page 5: Learning Roadmap</h2>
+    <p>Dynamic 3–6 month plan for <strong>{{ result.cluster }}</strong>.</p>
+
+    <div class="timeline">
+      {% for step in roadmap_steps %}
+      <div class="timeline-item mb-3 p-3 border rounded bg-light">
+        <h5 class="mb-1">{{ step.month }}</h5>
+        <p class="mb-0">{{ step.goal }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="alert alert-success mt-4">You now have a personalized career pathway from profile to execution.</div>
+    <a class="btn btn-outline-primary" href="{{ url_for('advisor.profile_input') }}">Start New Assessment</a>
+  </div>
+</div>
+{% endblock %}
